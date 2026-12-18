@@ -2,6 +2,8 @@
 
 An unofficial calculator for Skyrim vampire overhauls, starting with Scions of the Night. Its controls are built with [Liquid Glass UI](https://liquidglass.onemorethink.dev).
 
+**▶ Live site: [sinisakrisan.github.io/skyrim-vampire-life](https://sinisakrisan.github.io/skyrim-vampire-life/)**
+
 The calculator covers every setting in the Scions of the Night notes, and each slider uses the mod's exact range and step:
 
 | Setting | Range | Step |
@@ -41,7 +43,7 @@ npm run build    # writes the static site to dist/
 
 ## GitHub Pages
 
-`.github/workflows/pages.yml` builds the site and deploys `dist/` on every push to `main`. In the repository settings, set **Pages → Source** to **GitHub Actions**. The build uses relative paths, so it also works from a project sub-path.
+`.github/workflows/pages.yml` builds the site and deploys `dist/` to [sinisakrisan.github.io/skyrim-vampire-life](https://sinisakrisan.github.io/skyrim-vampire-life/) on every push to `main` (Pages → Source is set to GitHub Actions). The build uses relative paths, so it also works from a project sub-path.
 
 ## Credits
 
