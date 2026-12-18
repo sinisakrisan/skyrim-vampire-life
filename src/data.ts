@@ -76,17 +76,6 @@ export function modValue(s: Setting, v: number | boolean): string {
   return `${n.toLocaleString('en-US')}${s.unit ?? ''}`
 }
 
-export function rangeText(s: Setting) {
-  if ('toggle' in s) return 'On / Off'
-  return `${modValue(s, s.min)} – ${modValue(s, s.max)}`
-}
-
-export function stepText(s: Setting) {
-  if ('toggle' in s) return '—'
-  if (s.decimals) return s.step.toFixed(s.decimals)
-  return `${s.step.toLocaleString('en-US')}${s.unit === '%' ? '%' : s.unit === 'h' ? ' h' : ''}`
-}
-
 /** Blood needed 0.1–5.0 → its index in BLOOD_HOURS. */
 export const bloodIndex = (bloodNeeded: number) => Math.min(49, Math.max(0, Math.round(bloodNeeded * 10) - 1))
 

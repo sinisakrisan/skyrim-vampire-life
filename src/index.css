@@ -7,6 +7,8 @@
 
 html {
   scroll-behavior: smooth;
+  /* The glass engine's page canvas can be a scrollbar's width too wide: never scroll sideways for it. */
+  overflow-x: clip;
 }
 
 /* The page's colour is real CSS (radial gradients and an opaque base), so the glass has something to bend. */

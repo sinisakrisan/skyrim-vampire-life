@@ -6,8 +6,8 @@ import { Switch } from '@/components/liquid-glass/controls/Switch'
 import { GlassSelect } from '@/components/liquid-glass/glass-select'
 
 import {
-  BLOOD_HOURS, DEFAULTS, GROUPS, SETTINGS, bloodIndex, hourText, hoursFor, intervalText,
-  modValue, rangeText, settingById, stepText, trim1, type RangeSetting, type Values,
+  DEFAULTS, GROUPS, SETTINGS, bloodIndex, hourText, hoursFor, intervalText,
+  modValue, settingById, trim1, type RangeSetting, type Values,
 } from './data'
 
 const RED = '#d45555'
@@ -87,24 +87,18 @@ export default function App() {
 
   return (
     <div className="min-h-dvh text-neutral-100">
-      <header className="mx-auto flex h-20 w-[min(1120px,calc(100%-32px))] items-center justify-between gap-4">
+      <header className="mx-auto flex h-20 w-[min(1120px,calc(100%-32px))] items-center">
         <a href="#top" className="flex items-center gap-2.5 text-xs font-bold tracking-[0.13em]" aria-label="Skyrim Vampire Life home">
           <span className="text-xl text-[#cda76a]">✦</span>
           <span>SKYRIM <b className="text-[#d45555]">VAMPIRE LIFE</b></span>
         </a>
-        <nav aria-label="Primary navigation" className="hidden items-center gap-2 sm:flex">
-          <GlassButton asChild><a href="#calculator">Calculator</a></GlassButton>
-          <GlassButton asChild><a href="#settings">Settings</a></GlassButton>
-          <GlassButton asChild><a href="#method">Method</a></GlassButton>
-        </nav>
       </header>
 
       <main id="top" className="mx-auto w-[min(1120px,calc(100%-32px))]">
-        {/* 01 — Calculator */}
-        <section id="calculator" className="scroll-mt-6 pt-10 pb-16">
+        <section className="pt-10 pb-16">
           <div className="mb-8 flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
-              <p className={eyebrow}>01 / Your playthrough</p>
+              <p className={eyebrow}>Your playthrough</p>
               <h1 className="mt-3 font-serif text-5xl leading-none tracking-tight md:text-6xl">
                 Shape the <em className="text-[#d45555]">night</em>
               </h1>
@@ -206,74 +200,6 @@ export default function App() {
                 </div>
               ))}
             </div>
-          </div>
-        </section>
-
-        {/* 02 — Settings reference */}
-        <section id="settings" className="scroll-mt-6 border-t border-white/10 py-16">
-          <div className="mb-7 flex items-end justify-between gap-4">
-            <div>
-              <p className={eyebrow}>02 / Mod settings</p>
-              <h2 className="mt-3 font-serif text-4xl">Every setting at a glance</h2>
-            </div>
-            <span className="hidden rounded-full border border-[#345040] px-3 py-1 text-[10px] tracking-[0.12em] text-[#8eb79b] sm:block">FROM THE MOD NOTES</span>
-          </div>
-          <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#14181f]/85">
-            <div className="grid grid-cols-[2fr_1fr_1fr] gap-3 border-b border-white/10 px-5 py-3 text-[10px] tracking-[0.12em] text-neutral-500 uppercase sm:grid-cols-[2fr_1fr_1fr_1fr]">
-              <span>Setting</span><span>Range</span><span>Step</span><span className="hidden sm:block">Your value</span>
-            </div>
-            {SETTINGS.map((s) => (
-              <div key={s.id} className="grid grid-cols-[2fr_1fr_1fr] gap-3 border-b border-white/5 px-5 py-3.5 text-[13px] last:border-0 sm:grid-cols-[2fr_1fr_1fr_1fr]">
-                <span><b className="font-semibold">{s.name}</b><small className="block text-[11px] text-neutral-500">{s.note}</small></span>
-                <span>{rangeText(s)}</span>
-                <span>{stepText(s)}</span>
-                <span className="hidden text-[#8eb79b] sm:block">{modValue(s, v[s.id])}</span>
-              </div>
-            ))}
-          </div>
-
-          <div className={`${panel} mt-6`}>
-            <div className="mb-5 flex flex-wrap items-baseline justify-between gap-2">
-              <h3 className="font-semibold">Blood needed → hours between feedings</h3>
-              <span className="text-xs text-neutral-500">Click a value to use it</span>
-            </div>
-            <div className="grid grid-cols-5 gap-1.5 sm:grid-cols-10">
-              {BLOOD_HOURS.map((h, i) => {
-                const value = (i + 1) / 10
-                const active = bloodIndex(v.bloodNeeded) === i
-                return (
-                  <button
-                    key={i}
-                    type="button"
-                    onClick={() => set('bloodNeeded', value)}
-                    aria-label={`Blood needed ${value.toFixed(1)}: feed every ${h} hours`}
-                    aria-pressed={active}
-                    className={`rounded-md border px-1 py-2 text-center transition-colors ${active ? 'border-[#d45555] bg-[#d45555] text-white' : 'border-white/10 bg-[#0f1319] hover:border-[#cda76a]'}`}
-                  >
-                    <b className="block text-[13px]">{value.toFixed(1)}</b>
-                    <span className={`block text-[11px] ${active ? 'text-white' : 'text-neutral-500'}`}>{h} h</span>
-                  </button>
-                )
-              })}
-            </div>
-          </div>
-        </section>
-
-        {/* 03 — Method */}
-        <section id="method" className="grid scroll-mt-6 gap-4 border-t border-white/10 py-16 md:grid-cols-[1.2fr_0.8fr]">
-          <div className={`${panel} p-8`}>
-            <p className={eyebrow}>03 / Method</p>
-            <h2 className="mt-4 font-serif text-4xl">How the numbers <em className="text-[#d45555]">work</em></h2>
-            <p className="mt-4 text-neutral-400">The feeding interval is read straight from the Blood needed table in the mod notes. Every entry follows one rule:</p>
-            <p className="my-4 inline-block rounded-md border border-white/15 bg-[#0d1015] px-5 py-4 font-serif text-lg text-[#cda76a]">hours between feedings = 24 ÷ Blood needed</p>
-            <p className="text-neutral-400">rounded to the nearest hour. Feedings along the way multiply the Days requirement by feedings per day. Daylight is Sunset minus Sunrise.</p>
-          </div>
-          <div className="rounded-2xl border border-white/10 bg-[linear-gradient(145deg,#2a1d21,#17191f)] p-8">
-            <span className="text-2xl text-[#cda76a]">✦</span>
-            <h3 className="mt-3 font-serif text-2xl">Still unconfirmed</h3>
-            <p className="mt-2 text-sm text-neutral-400">
-              The notes give the range and step for Feeding, Thralls, Base and Stage 1, but not what they do in-game, so the calculator shows your values without guessing at their effect. Starting values are suggestions, not the mod&rsquo;s defaults.
-            </p>
           </div>
         </section>
       </main>
